@@ -1,5 +1,6 @@
 name: scheduled-rebuild
 # Hourly rebuild (GitHub cron can be delayed) so scheduled posts go live close to their time and D-day lists refresh.
+# Hosting moved from Vercel to Cloudflare Workers (2026-12-15). CF_DEPLOY_HOOK = Workers Builds deploy hook for main.
 on:
   schedule:
     - cron: '5 * * * *'
@@ -8,5 +9,5 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Vercel deploy hook
-        run: curl -s -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+      - name: Trigger Cloudflare Workers deploy hook
+        run: curl -s -f -X POST "${{ secrets.CF_DEPLOY_HOOK }}"
